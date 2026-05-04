@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_auth/dependency_injections/core/features/auth/auth_controller/auth_controller.dart';
+import 'package:flutter_auth/dependency_injections/core/features/auth/presentation/note_app/notes_screen.dart';
 import 'package:get/get.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -34,6 +35,16 @@ class HomeScreen extends StatelessWidget {
                 icon: const Icon(Icons.copy),
               ),
             ],
+          ),
+          ElevatedButton(
+            onPressed: () => Get.to(() => NotesScreen()),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.blue,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            ),
+            child:  Text('Go to Notes app'),
           ),
           const SizedBox(height: 20),
           ElevatedButton(

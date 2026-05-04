@@ -1,11 +1,10 @@
 plugins {
     id("com.android.application")
-    // START: FlutterFire Configuration
-    id("com.google.gms.google-services")
-    // END: FlutterFire Configuration
     id("kotlin-android")
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    // Flutter Gradle Plugin after Android + Kotlin (Flutter template order).
     id("dev.flutter.flutter-gradle-plugin")
+    // Apply last so `google-services.json` is processed after the Android module is configured.
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -27,7 +26,7 @@ android {
         applicationId = "com.example.user"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        minSdk = maxOf(flutter.minSdkVersion, 23)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -44,4 +43,11 @@ android {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // Keep Firestore on the app classpath (matches firebase_core's FirebaseSDKVersion 33.16.0).
+    // Helps avoid empty Pigeon replies when native artifacts fail to merge into the APK.
+    implementation(platform("com.google.firebase:firebase-bom:33.16.0"))
+    implementation("com.google.firebase:firebase-firestore")
 }
